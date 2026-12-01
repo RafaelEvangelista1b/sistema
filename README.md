@@ -158,3 +158,8 @@ A Vercel hospeda o frontend. O banco, autenticação, Edge Function e secrets co
 ## Limitações antes de uso real
 
 Antes de usar com dados reais, configure o Supabase, os dois secrets, a Edge Function e pelo menos um usuário com perfil autorizado. O cadastro/edição de tutor com CPF depende da função publicada. O banco impede excluir tutores que ainda tenham pets ou consultas relacionados. Cada projeto Supabase representa uma clínica; funcionários com perfil autorizado compartilham os dados dessa clínica. A compilação local não substitui o teste de login e operações com um projeto Supabase configurado.
+
+## Login e senha
+
+- login: matheus.bot@gmail.com
+- senha: 123456
