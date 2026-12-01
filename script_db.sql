@@ -77,10 +77,12 @@ drop policy if exists "clinic staff appointments" on public.agendamentos;
 create policy "clinic staff appointments" on public.agendamentos for all to authenticated using (exists(select 1 from public.profiles p where p.id = auth.uid())) with check (exists(select 1 from public.profiles p where p.id = auth.uid()));
 revoke insert, update on public.tutores from authenticated;
 grant select, delete on public.tutores to authenticated;
+-- Equipe pode gravar apenas os campos comuns do tutor; CPF só pela Edge Function.
+grant insert (nome, telefone, email, endereco), update (nome, telefone, email, endereco) on public.tutores to authenticated;
 grant select, insert, update, delete on public.pets, public.agendamentos to authenticated;
 grant select on public.profiles to authenticated;
 
--- Dados fict�cios (CPF n�o inclu�do; cadastrar pela Edge Function).
+-- Dados fictícios (CPF não incluído; cadastrar pela Edge Function).
 -- Registros totalmente fictícios. Os CPFs não são fornecidos nem persistidos.
 -- Para testar CPF, cadastre cada tutor pela interface/Edge Function após configurar as chaves.
 insert into public.tutores (id,nome,telefone,email,endereco) values
